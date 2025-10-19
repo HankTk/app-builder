@@ -17,6 +17,13 @@ function moveToRelease(sourcePath, releaseDir) {
   
   if (fs.existsSync(sourcePath)) {
     console.log(`Moving ${fileName} to release directory`);
+    
+    // If target already exists, remove it first
+    if (fs.existsSync(targetPath)) {
+      console.log(`Removing existing ${fileName} from release directory`);
+      fs.rmSync(targetPath, { recursive: true, force: true });
+    }
+    
     fs.renameSync(sourcePath, targetPath);
   }
 }
